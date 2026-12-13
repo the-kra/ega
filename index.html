@@ -74,6 +74,23 @@
   .schritt.jetzt .punkt { background: var(--rot); color: #fff; }
   .schritt b { display: block; } .schritt span { color: var(--mut); font-size: 15px; }
 
+  .plan { position: relative; padding: 8px 0 4px; }
+  .plan::before { content: ""; position: absolute; left: 27px; top: 22px; bottom: 22px; width: 3px; border-radius: 2px;
+                  background: linear-gradient(180deg, #19682d 0%, #19682d 26%, var(--rot) 34%, var(--rot) 44%, rgba(17,17,17,.12) 52%); }
+  .etappe { position: relative; display: grid; grid-template-columns: 56px 1fr; gap: 16px; padding: 12px 0; }
+  .etappe .marke { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: #fff;
+                   border: 2px solid rgba(17,17,17,.14); color: var(--mut); position: relative; z-index: 1; }
+  .etappe .marke svg { width: 24px; height: 24px; }
+  .etappe.fertig .marke { border-color: #19682d; color: #19682d; background: #eef6f0; }
+  .etappe.jetzt .marke { border-color: var(--rot); background: var(--rot); color: #fff; box-shadow: 0 0 0 6px rgba(181,64,58,.15); }
+  .etappe .inhalt { background: rgba(255,255,255,.75); border: 1px solid var(--linie); border-radius: 16px; padding: 14px 18px; }
+  .etappe.jetzt .inhalt { border-color: rgba(181,64,58,.45); box-shadow: 0 8px 24px rgba(181,64,58,.10); }
+  .etappe .kopf { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 12px; }
+  .etappe b { font-size: 18px; color: var(--schwarz); }
+  .etappe .wann { font-size: 14px; color: var(--mut); }
+  .etappe p { margin: 6px 0 0; color: #3a4148; font-size: 15.5px; }
+  .status { font-size: 12.5px; font-weight: 600; padding: 3px 10px; border-radius: 999px; margin-left: auto; }
+  .status.f { background: #e5f1e8; color: #19682d; } .status.j { background: var(--rot); color: #fff; } .status.n { background: rgba(17,17,17,.06); color: var(--mut); }
   .leitsatz { text-align: center; font-size: clamp(24px, 3.6vw, 34px); font-weight: 700; color: var(--schwarz); margin: 64px 0 10px; }
   .leitsatz em { color: var(--rot); font-style: normal; }
   .cta { text-align: center; margin: 22px 0 0; }
@@ -101,6 +118,7 @@
   .balken .spur { background: rgba(17,17,17,.06); border-radius: 7px; }
   .klein { color: var(--mut); font-size: 13px; margin-top: 14px; }
   @media (max-width: 720px) { .balken > div { grid-template-columns: 80px 1fr; } .balken > div em { grid-column: 2; } .zeile3 { grid-template-columns: 40px 1fr; } .zeile3 .chip { grid-column: 2; justify-self: start; } }
+  .knopf.klein { color: #fff; font-size: 15px; margin-top: 0; }
   footer { margin-top: 60px; padding-top: 20px; border-top: 1px solid var(--linie); color: var(--mut); font-size: 14px;
            display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
   footer a { color: inherit; }
@@ -126,8 +144,9 @@
   </header>
 
   <section class="hero">
-    <div class="zeile">In Gründung</div>
+    <div class="zeile">Verein in Anmeldung</div>
     <h1>Strom aus unserer Gemeinde –<br>für unsere Gemeinde.</h1>
+    <div style="display:inline-flex;align-items:center;gap:10px;margin:0 0 18px;padding:10px 16px;border-radius:14px;background:rgba(255,255,255,.7);border:1px solid var(--linie);font-size:16px"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:var(--rot)"><circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="9" r="2.6"/><path d="M3 20c.6-3.4 3-5.4 6-5.4s5.4 2 6 5.4M14.5 15.2c.8-.4 1.6-.6 2.5-.6 2.4 0 4.2 1.7 4.6 4.4"/></svg><span>Der Verein wird gerade bei der Behörde angemeldet – gegründet von <b>Theodor Kranz</b> und <b>Christina Kranz</b>.</span></div>
     <p>Viele PV-Anlagen erzeugen mittags mehr Sonnenstrom, als im Haus gebraucht wird. Heute geht dieser Überschuss für wenige Cent ins Netz – und der Nachbar kauft gleichzeitig teuren Strom. In der Energiegemeinschaft Albeck teilen wir diesen Strom untereinander: zu einem fairen Preis, über das bestehende Stromnetz, ohne neue Leitungen.</p>
     <a class="knopf" href="#interesse">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
@@ -208,12 +227,14 @@
       <p>Mitgliedsbeitrag 0 € zum Start. Den Strompreis beschließen alle gemeinsam. Austritt jederzeit mit einem Monat Frist.</p></div>
   </div>
 
-  <h2><span class="nr">4</span>Wie es weitergeht</h2>
-  <div class="karte zeitleiste">
-    <div class="schritt jetzt"><div class="punkt">1</div><div><b>Interesse wecken</b><span>jetzt – Interessierte melden sich</span></div></div>
-    <div class="schritt"><div class="punkt">2</div><div><b>Gründung</b><span>Verein bei der Behörde anmelden</span></div></div>
-    <div class="schritt"><div class="punkt">3</div><div><b>Anmeldung</b><span>beim Netzbetreiber, Tarif beschließen</span></div></div>
-    <div class="schritt"><div class="punkt">4</div><div><b>Start</b><span>ab dann wird Strom geteilt</span></div></div>
+  <h2><span class="nr">4</span>Der Plan – so geht es weiter</h2>
+  <div class="plan">
+    <div class="etappe fertig"><div class="marke"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></div><div class="inhalt"><div class="kopf"><b>Idee & Unterlagen</b><span class="wann">Herbst 2026</span><span class="status f">erledigt</span></div><p>Statuten, Gründungsprotokoll und Infoblatt sind fertig. Die Gründer: Theodor Kranz und Christina Kranz.</p></div></div>
+    <div class="etappe jetzt"><div class="marke"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10 12 4l9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg></div><div class="inhalt"><div class="kopf"><b>Verein anmelden</b><span class="wann">Dezember 2026</span><span class="status j">jetzt</span></div><p>Die Gründung wird bei der Vereinsbehörde angezeigt. Die Behörde hat dafür bis zu vier Wochen Zeit – danach bekommt der Verein seine ZVR-Nummer.</p></div></div>
+    <div class="etappe jetzt"><div class="marke"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="9" r="2.6"/><path d="M3 20c.6-3.4 3-5.4 6-5.4s5.4 2 6 5.4M14.5 15.2c.8-.4 1.6-.6 2.5-.6 2.4 0 4.2 1.7 4.6 4.4"/></svg></div><div class="inhalt"><div class="kopf"><b>Interessierte sammeln</b><span class="wann">jetzt – laufend</span><span class="status j">jetzt</span></div><p>Wer mitmachen will, meldet sich unverbindlich. Erzeuger mit PV-Anlage und Haushalte ohne PV sind gleich willkommen.</p></div></div>
+    <div class="etappe "><div class="marke"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div><div class="inhalt"><div class="kopf"><b>Beim Netzbetreiber anmelden</b><span class="wann">Anfang 2027</span><span class="status n">als Nächstes</span></div><p>Die Gemeinschaft wird bei Kärnten Netz registriert. Der Netzbetreiber prüft, welche Zählpunkte an derselben Trafostation hängen.</p></div></div>
+    <div class="etappe "><div class="marke"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></div><div class="inhalt"><div class="kopf"><b>Beitreten & Strompreis beschließen</b><span class="wann">Anfang 2027</span><span class="status n">als Nächstes</span></div><p>Mitglieder unterschreiben den Beitritt – auch digital – und geben im Netzportal die Viertelstundenwerte frei. Gemeinsam legen wir den fairen Strompreis fest.</p></div></div>
+    <div class="etappe "><div class="marke"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></div><div class="inhalt"><div class="kopf"><b>Start: Strom wird geteilt</b><span class="wann">Frühjahr 2027</span><span class="status n">als Nächstes</span></div><p>Ab dann wird der übrige Sonnenstrom automatisch unter den Mitgliedern verteilt – pünktlich zur sonnigen Jahreszeit.</p></div></div>
   </div>
 
   <p class="leitsatz">Das Geld bleibt in <em>unserer Gemeinde</em>.</p>
@@ -233,7 +254,7 @@
   </div>
 
   <footer>
-    <span>Energiegemeinschaft Albeck – EGA (in Gründung)</span>
+    <span>Energiegemeinschaft Albeck – EGA (Verein in Anmeldung)</span>
     <span>Rechtsgrundlage: Erneuerbaren-Ausbau-Gesetz und Elektrizitätswirtschaftsgesetz · Kontakt: <a href="mailto:theodor@kranzlab.at">theodor@kranzlab.at</a></span>
   </footer>
 </div>
